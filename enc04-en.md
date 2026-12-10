@@ -383,6 +383,56 @@ Each request ran with Qwen 4's **reasoning** (*thinking*) **off** and at **`high
 
 ---
 
+# A qwen4 output (excerpt D)
+
+<div class="grid grid-cols-2 gap-4 mt-1 text-sm">
+<div>
+
+<span class="text-red-600 font-bold">Restricted request, reasoning high</span>
+
+```json {5}
+{
+  "code": "VASP",
+  "functional": "PBE",
+  "cutoff_eV": 500,
+  "kmesh": "12x12x12 Gamma-centered",
+  "force_tol_eV_A": 0.02,
+  "energy_tol_eV": 1e-05
+}
+```
+
+</div>
+<div>
+
+<span class="text-green-700 font-bold">Rewritten request</span>
+
+```json
+{
+  "code": "VASP",
+  "functional": "PBE",
+  "cutoff_eV": 500,
+  "kmesh": "5x5x5",
+  "force_tol_eV_A": 0.02,
+  "energy_tol_eV": 1e-05
+}
+```
+
+</div>
+</div>
+
+<div class="mt-3 text-sm leading-6">
+
+- The functional is the **optimization's** (PBE), but the mesh is the **band-structure** one (12x12x12): a JSON that looks consistent but **mixes two calculations**
+- Nothing in the result flags the error: you only see it by **going back to the text**
+
+</div>
+
+<div class="mt-2 text-xs opacity-70">
+Values copied unedited from <code>res-qwen4.jsonl</code>; only line breaks were adjusted (temperature 0). Correct: PBE, 5x5x5.
+</div>
+
+---
+
 # Results
 
 <div class="text-base">

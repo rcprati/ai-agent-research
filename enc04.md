@@ -383,6 +383,56 @@ Cada pedido rodou com o **raciocínio** (*thinking*) do Qwen 4 **desligado** e e
 
 ---
 
+# Uma saída do qwen4 (trecho D)
+
+<div class="grid grid-cols-2 gap-4 mt-1 text-sm">
+<div>
+
+<span class="text-red-600 font-bold">Pedido restrito, raciocínio high</span>
+
+```json {5}
+{
+  "code": "VASP",
+  "functional": "PBE",
+  "cutoff_eV": 500,
+  "kmesh": "12x12x12 Gamma-centered",
+  "force_tol_eV_A": 0.02,
+  "energy_tol_eV": 1e-05
+}
+```
+
+</div>
+<div>
+
+<span class="text-green-700 font-bold">Pedido reescrito</span>
+
+```json
+{
+  "code": "VASP",
+  "functional": "PBE",
+  "cutoff_eV": 500,
+  "kmesh": "5x5x5",
+  "force_tol_eV_A": 0.02,
+  "energy_tol_eV": 1e-05
+}
+```
+
+</div>
+</div>
+
+<div class="mt-3 text-sm leading-6">
+
+- O funcional é o da **otimização** (PBE), mas a malha é a do cálculo de **bandas** (12x12x12): um JSON coerente na forma, que **mistura dois cálculos**
+- Nada no resultado avisa o erro: só se percebe **voltando ao texto**
+
+</div>
+
+<div class="mt-2 text-xs opacity-70">
+Valores copiados de <code>res-qwen4.jsonl</code>, sem edição; só a quebra de linhas foi ajustada (temperatura 0). Certo: PBE, 5x5x5.
+</div>
+
+---
+
 # Resultado
 
 <div class="text-base">
