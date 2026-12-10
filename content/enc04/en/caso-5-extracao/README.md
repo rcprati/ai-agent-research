@@ -3,8 +3,8 @@
 Seis trechos **sintéticos** de seções de métodos (`trechos/`), escritos para o exercício. Não são de artigos reais.
 
 ## Como rodar
-1. Tenha o Ollama respondendo em `localhost:11434`: na sua máquina, ou por túnel até o pc1:
-   `ssh -N -L 11434:localhost:11434 pc1`
+1. Tenha o Ollama respondendo em `localhost:11434`: na sua máquina, ou por túnel até o pc_server:
+   `ssh -N -L 11434:localhost:11434 pc_server`
 2. Extraia (2 pedidos × raciocínio desligado/`high` em cada trecho):
    `python3 extrair.py qwen4 trechos resultados.jsonl`
    O raciocínio só existe em modelos que o têm; para outros, apague `"high"` da lista `THINK` no script.

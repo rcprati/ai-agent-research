@@ -36,9 +36,9 @@ Boas-vindas. Retomar a tarefa da Aula 3 (revisor num resultado próprio, pedido 
 1. **Retorno** da tarefa
 2. **Por que** rodar um modelo localmente, e o que isso **não** resolve
 3. **O que cabe** em cada máquina: parâmetros, quantização e memória
-4. **As ferramentas:** Ollama, e como mandar um agente usar o modelo local
+4. **As ferramentas:** Ollama e agentes que usam o modelo local
 5. **Como esta aula foi preparada:** um agente na nuvem dirigindo o modelo local
-6. **Um teste de desempenho** no pc1
+6. **Um teste de desempenho** no pc_server
 7. **Caso 5:** extrair parâmetros de artigos com um modelo local
 8. **Rastreabilidade:** o que registrar
 9. **Mãos à obra**
@@ -139,7 +139,6 @@ Um modelo de **mistura de especialistas** (MoE) tem muitos parâmetros, mas usa 
 
 **Servidor de modelos**
 - **Ollama:** linha de comando + API em `localhost:11434`
-- **LM Studio:** o mesmo, com interface gráfica
 
 **Agentes que usam o servidor**
 - **OpenCode**, **Aider**, **Continue** (VS Code)
@@ -160,63 +159,12 @@ ollama ps           # % na GPU
 **Usar a GPU do laboratório do seu notebook**
 
 ```bash
-ssh -N -L 11434:localhost:11434 pc1
+ssh -N -L 11434:localhost:11434 pc_server
 ```
 
-O notebook enxerga o Ollama do pc1 como se fosse local. Os dados ficam na rede da universidade.
+O notebook enxerga o Ollama do pc_server como se fosse local. Os dados ficam na rede da universidade.
 
 </div>
-</div>
-
----
-
-# Mandando o agente usar o modelo local
-
-<div class="grid grid-cols-2 gap-4 mt-1 text-xs leading-5">
-<div>
-
-**Atalho (na máquina que tem o Ollama)**
-
-```bash
-ollama launch claude     # Claude Code
-ollama launch opencode   # OpenCode
-```
-
-**Claude Code, à mão** (com o túnel para o pc1 aberto)
-
-```bash
-export ANTHROPIC_BASE_URL=http://localhost:11434
-export ANTHROPIC_AUTH_TOKEN=ollama
-claude --model qwen4
-```
-
-O Ollama aceita o formato da API da Anthropic (`/v1/messages`) e o da OpenAI (`/v1/chat/completions`). Testamos os dois no pc1.
-
-</div>
-<div>
-
-**OpenCode:** `~/.config/opencode/opencode.json`
-
-```json
-{
-  "provider": {
-    "ollama": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Ollama (pc1)",
-      "options": {
-        "baseURL": "http://localhost:11434/v1"
-      },
-      "models": { "qwen4": { "name": "Qwen 4" } }
-    }
-  }
-}
-```
-
-</div>
-</div>
-
-<div class="mt-2 p-2 rounded-xl bg-amber-50 border border-amber-200 text-xs leading-5">
-<b>Confira antes de usar dados sensíveis:</b> qual modelo está respondendo (<code>/model</code> no agente, <code>ollama ps</code> no pc1) e se a ferramenta manda outra coisa para fora (telemetria, atualização). O nome do modelo precisa ser igual ao do <code>ollama list</code>.
 </div>
 
 ---
@@ -232,17 +180,17 @@ O professor conversou com um agente **na nuvem** (Claude Code), em português:
 
 > Sim, seguir
 
-O agente, por **SSH no pc1**:
+O agente, por **SSH no pc_server**:
 1. conferiu a GPU, a memória e a versão do Ollama
 2. pediu que **o professor** atualizasse o Ollama (o `sudo` exige senha, e o agente não digita senhas)
 3. baixou o `qwen4` e rodou o teste de desempenho
-4. escreveu os 6 trechos e o gabarito, mandou **só os trechos** ao pc1, rodou a extração e avaliou
+4. escreveu os 6 trechos e o gabarito, mandou **só os trechos** ao pc_server, rodou a extração e avaliou
 
 </div>
 <div>
 
 <div class="p-3 rounded-xl bg-slate-100 text-xs leading-5 font-mono text-center">
-você → Claude Code (nuvem) → ssh → pc1: Ollama + qwen4
+você → Claude Code (nuvem) → ssh → pc_server: Ollama + qwen4
 </div>
 
 <div class="mt-3 p-3 rounded-xl bg-red-50 text-xs leading-5">
@@ -253,7 +201,7 @@ você → Claude Code (nuvem) → ssh → pc1: Ollama + qwen4
 
 <div class="mt-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs leading-5">
 
-Aqui não havia problema: os dados eram **sintéticos**. Com dados sensíveis, esse arranjo **não protege nada**: o modelo roda no pc1, mas quem lê os dados e as respostas é o agente na nuvem. Nesse caso, o **agente também** precisa ser local (slide anterior).
+Aqui não havia problema: os dados eram **sintéticos**. Com dados sensíveis, esse arranjo **não protege nada**: o modelo roda no pc_server, mas quem lê os dados e as respostas é o agente na nuvem. Nesse caso, o **agente também** precisa rodar localmente.
 
 </div>
 </div>
@@ -261,7 +209,7 @@ Aqui não havia problema: os dados eram **sintéticos**. Com dados sensíveis, e
 
 ---
 
-# Nossa máquina: pc1
+# A máquina do teste: pc_server
 
 <div class="grid grid-cols-2 gap-6 mt-4 text-base leading-8">
 <div>
@@ -571,7 +519,7 @@ Em artigos: confira a política do periódico sobre uso de IA. O registro acima 
 <div class="grid grid-cols-2 gap-5 mt-2 text-base leading-8">
 <div>
 
-1. Abram o túnel para o **pc1** (ou usem um modelo de vocês)
+1. Abram o túnel para o **pc_server** (ou usem um modelo de vocês)
 2. Rodem o `extrair.py` nos **6 trechos** e avaliem com o `avaliar.py`
 3. **Escrevam um trecho novo** com uma armadilha que vocês já viram num artigo
 4. Testem: o pedido reescrito pega? E o restrito?

@@ -1,6 +1,6 @@
-# Desempenho de modelos locais no pc1 (2026-12-10)
+# Desempenho de modelos locais no pc_server (2026-12-10)
 
-Máquina: pc1, RTX 4070 Ti (12 GB), i7-12700F (20 threads), 62 GB de RAM. Ollama 0.40.21.
+Máquina: pc_server, RTX 4070 Ti (12 GB), i7-12700F (20 threads), 62 GB de RAM. Ollama 0.40.21.
 Script: `bench.py` (API `/api/generate`, temperatura 0, 300 tokens gerados, texto sintético de métodos de DFT).
 Dados brutos: `bench-resultados.jsonl`. Cada contexto foi rodado duas vezes; a tabela usa a segunda (modelo já carregado).
 

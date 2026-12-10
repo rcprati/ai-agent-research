@@ -36,9 +36,9 @@ Welcome. Go back to the Lesson 3 homework (reviewer on your own result, rewritte
 1. **Homework** feedback
 2. **Why** run a model locally, and what that does **not** solve
 3. **What fits** on each machine: parameters, quantization and memory
-4. **The tools:** Ollama, and how to make an agent use the local model
+4. **The tools:** Ollama and agents that use the local model
 5. **How this lesson was prepared:** a cloud agent driving the local model
-6. **A performance test** on pc1
+6. **A performance test** on pc_server
 7. **Case 5:** extracting parameters from papers with a local model
 8. **Traceability:** what to record
 9. **Hands-on**
@@ -139,7 +139,6 @@ A **mixture-of-experts** (MoE) model has many parameters, but uses only some of 
 
 **Model server**
 - **Ollama:** command line + API at `localhost:11434`
-- **LM Studio:** the same, with a graphical interface
 
 **Agents that use the server**
 - **OpenCode**, **Aider**, **Continue** (VS Code)
@@ -160,63 +159,12 @@ ollama ps           # % on GPU
 **Use the lab GPU from your laptop**
 
 ```bash
-ssh -N -L 11434:localhost:11434 pc1
+ssh -N -L 11434:localhost:11434 pc_server
 ```
 
-The laptop sees pc1's Ollama as if it were local. The data stay on the university network.
+The laptop sees pc_server's Ollama as if it were local. The data stay on the university network.
 
 </div>
-</div>
-
----
-
-# Making the agent use the local model
-
-<div class="grid grid-cols-2 gap-4 mt-1 text-xs leading-5">
-<div>
-
-**Shortcut (on the machine that has Ollama)**
-
-```bash
-ollama launch claude     # Claude Code
-ollama launch opencode   # OpenCode
-```
-
-**Claude Code, by hand** (with the tunnel to pc1 open)
-
-```bash
-export ANTHROPIC_BASE_URL=http://localhost:11434
-export ANTHROPIC_AUTH_TOKEN=ollama
-claude --model qwen4
-```
-
-Ollama accepts the Anthropic API format (`/v1/messages`) and the OpenAI one (`/v1/chat/completions`). We tested both on pc1.
-
-</div>
-<div>
-
-**OpenCode:** `~/.config/opencode/opencode.json`
-
-```json
-{
-  "provider": {
-    "ollama": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Ollama (pc1)",
-      "options": {
-        "baseURL": "http://localhost:11434/v1"
-      },
-      "models": { "qwen4": { "name": "Qwen 4" } }
-    }
-  }
-}
-```
-
-</div>
-</div>
-
-<div class="mt-2 p-2 rounded-xl bg-amber-50 border border-amber-200 text-xs leading-5">
-<b>Check before using sensitive data:</b> which model is answering (<code>/model</code> in the agent, <code>ollama ps</code> on pc1) and whether the tool sends anything else out (telemetry, updates). The model name must match the one in <code>ollama list</code>.
 </div>
 
 ---
@@ -232,17 +180,17 @@ The instructor talked to a **cloud** agent (Claude Code), in Portuguese:
 
 > Yes, go ahead
 
-The agent, over **SSH on pc1**:
+The agent, over **SSH on pc_server**:
 1. checked the GPU, memory and Ollama version
 2. asked **the instructor** to update Ollama (`sudo` needs a password, and the agent does not type passwords)
 3. downloaded `qwen4` and ran the performance test
-4. wrote the 6 excerpts and the answer key, sent **only the excerpts** to pc1, ran the extraction and graded it
+4. wrote the 6 excerpts and the answer key, sent **only the excerpts** to pc_server, ran the extraction and graded it
 
 </div>
 <div>
 
 <div class="p-3 rounded-xl bg-slate-100 text-xs leading-5 font-mono text-center">
-you → Claude Code (cloud) → ssh → pc1: Ollama + qwen4
+you → Claude Code (cloud) → ssh → pc_server: Ollama + qwen4
 </div>
 
 <div class="mt-3 p-3 rounded-xl bg-red-50 text-xs leading-5">
@@ -253,7 +201,7 @@ you → Claude Code (cloud) → ssh → pc1: Ollama + qwen4
 
 <div class="mt-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs leading-5">
 
-No problem here: the data were **synthetic**. With sensitive data, this setup **protects nothing**: the model runs on pc1, but whoever reads the data and the answers is the cloud agent. In that case the **agent must be local too** (previous slide).
+No problem here: the data were **synthetic**. With sensitive data, this setup **protects nothing**: the model runs on pc_server, but whoever reads the data and the answers is the cloud agent. In that case the **agent must run locally too**.
 
 </div>
 </div>
@@ -261,7 +209,7 @@ No problem here: the data were **synthetic**. With sensitive data, this setup **
 
 ---
 
-# Our machine: pc1
+# The test machine: pc_server
 
 <div class="grid grid-cols-2 gap-6 mt-4 text-base leading-8">
 <div>
@@ -571,7 +519,7 @@ For papers: check the journal's policy on AI use. The log above is what you need
 <div class="grid grid-cols-2 gap-5 mt-2 text-base leading-8">
 <div>
 
-1. Open the tunnel to **pc1** (or use a model of your own)
+1. Open the tunnel to **pc_server** (or use a model of your own)
 2. Run `extrair.py` on the **6 excerpts** and grade with `avaliar.py`
 3. **Write a new excerpt** with a trap you have seen in a paper
 4. Test it: does the rewritten request catch it? And the restricted one?
