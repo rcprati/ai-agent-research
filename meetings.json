@@ -190,7 +190,8 @@
         "en": "Lesson 4: local models (what fits, what it costs, and how to check it)"
       },
       "slides": {
-        "pt": "enc04.md"
+        "pt": "enc04.md",
+        "en": "enc04-en.md"
       },
       "downloads": [
         {

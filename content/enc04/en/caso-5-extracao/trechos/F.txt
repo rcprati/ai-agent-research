@@ -1,0 +1,2 @@
+Methods
+The electronic structure of the doped TiO2 anatase surfaces was investigated with density functional theory as implemented in the GPAW code, using the PBE+U approach with U = 4.2 eV applied to Ti 3d states. Further details of the computational setup, including basis, Brillouin-zone sampling and convergence tests, are provided in the Supplementary Information.

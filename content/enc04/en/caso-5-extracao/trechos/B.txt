@@ -1,0 +1,2 @@
+Computational details
+Density functional theory calculations were carried out with Quantum ESPRESSO using ultrasoft pseudopotentials from the GBRV library and the PBEsol exchange-correlation functional. Wavefunctions were expanded in plane waves up to a kinetic energy cutoff of 60 Ry (480 Ry for the charge density). The slab models were sampled with a 6x6x1 Monkhorst-Pack k-point mesh and a Marzari-Vanderbilt smearing of 0.01 Ry. Structures were optimized until forces were smaller than 1e-3 Ry/bohr, with a self-consistency threshold of 1e-8 Ry on the total energy.

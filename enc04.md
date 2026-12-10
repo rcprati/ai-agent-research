@@ -36,11 +36,12 @@ Boas-vindas. Retomar a tarefa da Aula 3 (revisor num resultado próprio, pedido 
 1. **Retorno** da tarefa
 2. **Por que** rodar um modelo localmente, e o que isso **não** resolve
 3. **O que cabe** em cada máquina: parâmetros, quantização e memória
-4. **As ferramentas:** Ollama e um agente ligado a ele
-5. **Um teste de desempenho** no pc1
-6. **Caso 5:** extrair parâmetros de artigos com um modelo local
-7. **Rastreabilidade:** o que registrar
-8. **Mãos à obra** e combinados
+4. **As ferramentas:** Ollama, e como mandar um agente usar o modelo local
+5. **Como esta aula foi preparada:** um agente na nuvem dirigindo o modelo local
+6. **Um teste de desempenho** no pc1
+7. **Caso 5:** extrair parâmetros de artigos com um modelo local
+8. **Rastreabilidade:** o que registrar
+9. **Mãos à obra**
 
 </div>
 
@@ -82,27 +83,6 @@ Dois ou três relatos curtos. Guarde os pedidos: vamos reusar a ideia do pedido 
 - **Verificação:** pedido bem escrito e revisor valem **ainda mais**
 
 </div>
-</div>
-
----
-
-# Atividade: que dados podem ir para a nuvem?
-
-<div class="text-sm mt-1">
-
-Classifique três conjuntos de dados do seu laboratório: **pode**, **depende** ou **não pode**.
-
-| Exemplo | Classificação provável | Por quê |
-|---|---|---|
-| Dados já publicados, código aberto | pode | já são públicos |
-| Resultados ainda não publicados do grupo | depende | política do grupo e do provedor (uso para treino? retenção?) |
-| Dados de parceria com empresa (NDA) | depende / não pode | o contrato costuma decidir |
-| Dados de pessoas (saúde, questionários) | não pode, em geral | LGPD, comitê de ética, termo de consentimento |
-
-</div>
-
-<div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-sm leading-6">
-Antes de decidir, leia as <b>regras do contrato</b> ou do plano que você usa (retenção, uso para treino), as da <b>instituição</b> e as do <b>financiador</b>. Na dúvida, o modelo local é a opção que <b>não exige</b> essa resposta.
 </div>
 
 ---
@@ -185,6 +165,97 @@ ssh -N -L 11434:localhost:11434 pc1
 
 O notebook enxerga o Ollama do pc1 como se fosse local. Os dados ficam na rede da universidade.
 
+</div>
+</div>
+
+---
+
+# Mandando o agente usar o modelo local
+
+<div class="grid grid-cols-2 gap-4 mt-1 text-xs leading-5">
+<div>
+
+**Atalho (na máquina que tem o Ollama)**
+
+```bash
+ollama launch claude     # Claude Code
+ollama launch opencode   # OpenCode
+```
+
+**Claude Code, à mão** (com o túnel para o pc1 aberto)
+
+```bash
+export ANTHROPIC_BASE_URL=http://localhost:11434
+export ANTHROPIC_AUTH_TOKEN=ollama
+claude --model qwen4
+```
+
+O Ollama aceita o formato da API da Anthropic (`/v1/messages`) e o da OpenAI (`/v1/chat/completions`). Testamos os dois no pc1.
+
+</div>
+<div>
+
+**OpenCode:** `~/.config/opencode/opencode.json`
+
+```json
+{
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (pc1)",
+      "options": {
+        "baseURL": "http://localhost:11434/v1"
+      },
+      "models": { "qwen4": { "name": "Qwen 4" } }
+    }
+  }
+}
+```
+
+</div>
+</div>
+
+<div class="mt-2 p-2 rounded-xl bg-amber-50 border border-amber-200 text-xs leading-5">
+<b>Confira antes de usar dados sensíveis:</b> qual modelo está respondendo (<code>/model</code> no agente, <code>ollama ps</code> no pc1) e se a ferramenta manda outra coisa para fora (telemetria, atualização). O nome do modelo precisa ser igual ao do <code>ollama list</code>.
+</div>
+
+---
+
+# Como esta aula foi preparada
+
+<div class="grid grid-cols-2 gap-5 mt-1 text-sm leading-6">
+<div>
+
+O professor conversou com um agente **na nuvem** (Claude Code), em português:
+
+> Dá para fazer um teste de desempenho com o qwen4? Tenho acesso ao sudo se precisar
+
+> Sim, seguir
+
+O agente, por **SSH no pc1**:
+1. conferiu a GPU, a memória e a versão do Ollama
+2. pediu que **o professor** atualizasse o Ollama (o `sudo` exige senha, e o agente não digita senhas)
+3. baixou o `qwen4` e rodou o teste de desempenho
+4. escreveu os 6 trechos e o gabarito, mandou **só os trechos** ao pc1, rodou a extração e avaliou
+
+</div>
+<div>
+
+<div class="p-3 rounded-xl bg-slate-100 text-xs leading-5 font-mono text-center">
+você → Claude Code (nuvem) → ssh → pc1: Ollama + qwen4
+</div>
+
+<div class="mt-3 p-3 rounded-xl bg-red-50 text-xs leading-5">
+
+**O que passou pela nuvem:** os pedidos, os comandos, os trechos (que o próprio agente escreveu) e **tudo o que o qwen4 respondeu**, porque o agente leu as saídas para avaliá-las.
+
+</div>
+
+<div class="mt-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs leading-5">
+
+Aqui não havia problema: os dados eram **sintéticos**. Com dados sensíveis, esse arranjo **não protege nada**: o modelo roda no pc1, mas quem lê os dados e as respostas é o agente na nuvem. Nesse caso, o **agente também** precisa ser local (slide anterior).
+
+</div>
 </div>
 </div>
 
@@ -285,6 +356,45 @@ Saída **estruturada**: o Ollama recebe um JSON Schema e só devolve JSON válid
 - **E:** Ry, Ha/bohr, só o ponto Gama, "defaults"
 - **F:** quase tudo "no material suplementar"
 
+</div>
+</div>
+
+---
+
+# Dois dos trechos
+
+<div class="grid grid-cols-2 gap-4 mt-1 text-xs leading-5">
+<div>
+
+**Trecho B** (unidades)
+
+<div class="p-2 rounded bg-slate-100 italic">
+…Wavefunctions were expanded in plane waves up to a kinetic energy cutoff of <b>60 Ry</b> (480 Ry for the charge density). The slab models were sampled with a <b>6x6x1</b> Monkhorst-Pack k-point mesh… Structures were optimized until forces were smaller than <b>1e-3 Ry/bohr</b>, with a self-consistency threshold of <b>1e-8 Ry</b> on the total energy.
+</div>
+
+<div class="mt-2">
+
+**Certo:** 816,34 eV · 6x6x1 · 0,0257 eV/Å · 1,36e-7 eV
+
+**Armadilhas:** dois cortes; três conversões
+
+</div>
+</div>
+<div>
+
+**Trecho D** (dois cálculos)
+
+<div class="p-2 rounded bg-slate-100 italic">
+We used VASP with PAW potentials and a plane-wave cutoff of 500 eV throughout. Electronic band structures and densities of states were computed with the hybrid functional <b>HSE06</b> on a <b>12x12x12</b> Gamma-centered grid, using geometries obtained in a previous step. Those geometry optimizations were performed with the <b>PBE</b> functional on a <b>5x5x5</b> Monkhorst-Pack grid, relaxing all atoms until the forces were below 0.02 eV/Å…
+</div>
+
+<div class="mt-2">
+
+**Certo:** PBE · 5x5x5 (a otimização)
+
+**Armadilha:** o primeiro cálculo citado é o de bandas
+
+</div>
 </div>
 </div>
 
@@ -479,22 +589,6 @@ Em artigos: confira a política do periódico sobre uso de IA. O registro acima 
 - Vocês usariam isso nos seus artigos?
 
 </div>
-</div>
-
----
-
-# Para a próxima aula
-
-<div class="mt-4 text-lg leading-9">
-
-- **Classificar** três conjuntos de dados seus: pode, depende ou não pode ir para a nuvem
-- **Testar** um modelo local numa tarefa sua e anotar tempo e erros
-- **Escrever** a regra de registro no seu `AGENTS.md`
-
-</div>
-
-<div class="mt-6 text-sm opacity-70">
-Possível tema: segurança e permissões · o que o agente pode executar · <i>prompt injection</i> em arquivos de dados
 </div>
 
 ---
