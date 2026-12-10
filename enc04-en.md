@@ -176,15 +176,14 @@ The laptop sees pc_server's Ollama as if it were local. The data stay on the uni
 
 The instructor talked to a **cloud** agent (Claude Code), in Portuguese:
 
-> Can we run a performance test with qwen4? I have sudo access if needed
+> Please, launch the model qwen4 on pc_server
 
 > Yes, go ahead
 
 The agent, over **SSH on pc_server**:
-1. checked the GPU, memory and Ollama version
-2. asked **the instructor** to update Ollama (`sudo` needs a password, and the agent does not type passwords)
-3. downloaded `qwen4` and ran the performance test
-4. wrote the 6 excerpts and the answer key, sent **only the excerpts** to pc_server, ran the extraction and graded it
+1. checked the GPU, memory and Ollama version (already installed; using it needs no `sudo`)
+2. downloaded `qwen4` and ran the performance test
+3. wrote the 6 excerpts and the answer key, sent **only the excerpts** to pc_server, ran the extraction and graded it
 
 </div>
 <div>

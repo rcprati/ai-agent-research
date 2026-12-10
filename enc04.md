@@ -176,15 +176,14 @@ O notebook enxerga o Ollama do pc_server como se fosse local. Os dados ficam na 
 
 O professor conversou com um agente **na nuvem** (Claude Code), em português:
 
-> Dá para fazer um teste de desempenho com o qwen4? Tenho acesso ao sudo se precisar
+> Por favor, lance o modelo qwen4 no pc_server
 
 > Sim, seguir
 
 O agente, por **SSH no pc_server**:
-1. conferiu a GPU, a memória e a versão do Ollama
-2. pediu que **o professor** atualizasse o Ollama (o `sudo` exige senha, e o agente não digita senhas)
-3. baixou o `qwen4` e rodou o teste de desempenho
-4. escreveu os 6 trechos e o gabarito, mandou **só os trechos** ao pc_server, rodou a extração e avaliou
+1. conferiu a GPU, a memória e a versão do Ollama (já instalado; usar não exige `sudo`)
+2. baixou o `qwen4` e rodou o teste de desempenho
+3. escreveu os 6 trechos e o gabarito, mandou **só os trechos** ao pc_server, rodou a extração e avaliou
 
 </div>
 <div>
