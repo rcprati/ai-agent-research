@@ -181,6 +181,8 @@ The instructor talked to a **cloud** agent (Claude Code), in Portuguese:
 > Yes, go ahead
 
 The agent, over **SSH on pc_server**:
+<span class="text-xs opacity-70">(prerequisite: access to pc_server must be set up on your local machine, e.g. in <code>~/.ssh/config</code> with a key, no password to type)</span>
+
 1. checked the GPU, memory and Ollama version (already installed; using it needs no `sudo`)
 2. downloaded `qwen4` and ran the performance test
 3. wrote the 6 excerpts and the answer key, sent **only the excerpts** to pc_server, ran the extraction and graded it

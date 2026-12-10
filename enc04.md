@@ -181,6 +181,8 @@ O professor conversou com um agente **na nuvem** (Claude Code), em português:
 > Sim, seguir
 
 O agente, por **SSH no pc_server**:
+<span class="text-xs opacity-70">(pré-requisito: o acesso ao pc_server precisa estar configurado na sua máquina local, por exemplo em <code>~/.ssh/config</code> com chave, sem senha a digitar)</span>
+
 1. conferiu a GPU, a memória e a versão do Ollama (já instalado; usar não exige `sudo`)
 2. baixou o `qwen4` e rodou o teste de desempenho
 3. escreveu os 6 trechos e o gabarito, mandou **só os trechos** ao pc_server, rodou a extração e avaliou
