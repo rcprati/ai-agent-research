@@ -41,7 +41,6 @@ Welcome. Go back to the Lesson 3 homework (reviewer on your own result, rewritte
 6. **A performance test** on pc_server
 7. **Case 5:** extracting parameters from papers with a local model
 8. **Traceability:** what to record
-9. **Hands-on**
 
 </div>
 
@@ -561,33 +560,6 @@ RUNLOG.md:
 
 <div class="mt-2 text-xs opacity-70">
 For papers: check the journal's policy on AI use. The log above is what you need to describe that use.
-</div>
-
----
-
-# Hands-on: in pairs
-
-<div class="grid grid-cols-2 gap-5 mt-2 text-base leading-8">
-<div>
-
-1. Open the tunnel to **pc_server** (or use a model of your own)
-2. Run `extrair.py` on the **6 excerpts** and grade with `avaliar.py`
-3. **Write a new excerpt** with a trap you have seen in a paper
-4. Test it: does the rewritten request catch it? And the restricted one?
-
-</div>
-<div class="p-3 rounded-xl bg-slate-100 text-sm leading-7">
-
-**Variations**
-- Ask for value and unit **as written** and convert in a script
-- Ask for the **text span** that supports each value
-- Swap Qwen 4 for `gemma3:12b`: faster, but is it right?
-
-**Then discuss**
-- Which trap fooled the model?
-- Would you use this on your papers?
-
-</div>
 </div>
 
 ---

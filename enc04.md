@@ -41,7 +41,6 @@ Boas-vindas. Retomar a tarefa da Aula 3 (revisor num resultado próprio, pedido 
 6. **Um teste de desempenho** no pc_server
 7. **Caso 5:** extrair parâmetros de artigos com um modelo local
 8. **Rastreabilidade:** o que registrar
-9. **Mãos à obra**
 
 </div>
 
@@ -561,33 +560,6 @@ REGISTRO.md:
 
 <div class="mt-2 text-xs opacity-70">
 Em artigos: confira a política do periódico sobre uso de IA. O registro acima é o que você precisa para descrever o uso.
-</div>
-
----
-
-# Mãos à obra: em pares
-
-<div class="grid grid-cols-2 gap-5 mt-2 text-base leading-8">
-<div>
-
-1. Abram o túnel para o **pc_server** (ou usem um modelo de vocês)
-2. Rodem o `extrair.py` nos **6 trechos** e avaliem com o `avaliar.py`
-3. **Escrevam um trecho novo** com uma armadilha que vocês já viram num artigo
-4. Testem: o pedido reescrito pega? E o restrito?
-
-</div>
-<div class="p-3 rounded-xl bg-slate-100 text-sm leading-7">
-
-**Variações**
-- Pedir valor e unidade **como no texto** e converter num script
-- Pedir o **trecho** que sustenta cada valor
-- Trocar o Qwen 4 pelo `gemma3:12b`: mais rápido, mas acerta?
-
-**Depois, conversar**
-- Que armadilha enganou o modelo?
-- Vocês usariam isso nos seus artigos?
-
-</div>
 </div>
 
 ---
