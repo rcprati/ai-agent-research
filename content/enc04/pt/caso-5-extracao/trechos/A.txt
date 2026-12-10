@@ -1,0 +1,2 @@
+2. Computational methods
+All calculations were performed with the Vienna Ab initio Simulation Package (VASP) using the projector augmented-wave method. Exchange and correlation were described with the Perdew-Burke-Ernzerhof (PBE) generalized gradient approximation. The plane-wave kinetic energy cutoff was set to 520 eV. The Brillouin zone of the conventional fcc cell was sampled with an 8x8x8 Monkhorst-Pack grid. Electronic self-consistency was converged to 1e-6 eV, and ionic positions and cell parameters were relaxed until all residual forces were below 0.01 eV/Å.

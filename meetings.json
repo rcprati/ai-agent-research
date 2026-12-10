@@ -182,6 +182,39 @@
           }
         }
       ]
+    },
+    {
+      "id": "enc04",
+      "title": {
+        "pt": "Aula 4: modelos locais (o que cabe, quanto custa e como conferir)",
+        "en": "Lesson 4: local models (what fits, what it costs, and how to check it)"
+      },
+      "slides": {
+        "pt": "enc04.md"
+      },
+      "downloads": [
+        {
+          "dir": "caso-5-extracao",
+          "label": {
+            "pt": "Caso 5: extração de parâmetros",
+            "en": "Case 5: parameter extraction (Portuguese)"
+          }
+        },
+        {
+          "dir": "gabarito-extracao",
+          "label": {
+            "pt": "Gabarito do caso 5",
+            "en": "Case 5 answer key (Portuguese)"
+          }
+        },
+        {
+          "dir": "desempenho",
+          "label": {
+            "pt": "Teste de desempenho (script e dados)",
+            "en": "Performance test (Portuguese)"
+          }
+        }
+      ]
     }
   ]
 }

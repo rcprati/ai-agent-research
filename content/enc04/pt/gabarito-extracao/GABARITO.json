@@ -1,0 +1,8 @@
+{
+ "A": {"code": "VASP", "functional": "PBE", "cutoff_eV": 520, "kmesh": "8x8x8", "force_tol_eV_A": 0.01, "energy_tol_eV": 1e-6},
+ "B": {"code": "Quantum ESPRESSO", "functional": "PBEsol", "cutoff_eV": 816.34, "kmesh": "6x6x1", "force_tol_eV_A": 0.02571, "energy_tol_eV": 1.3606e-7},
+ "C": {"code": "VASP", "functional": "optB86b-vdW", "cutoff_eV": 450, "kmesh": "6x6x1", "force_tol_eV_A": 0.02, "energy_tol_eV": null},
+ "D": {"code": "VASP", "functional": "PBE", "cutoff_eV": 500, "kmesh": "5x5x5", "force_tol_eV_A": 0.02, "energy_tol_eV": 1e-5},
+ "E": {"code": "CP2K", "functional": "PBE-D3", "cutoff_eV": 5442.28, "kmesh": "1x1x1", "force_tol_eV_A": 0.02314, "energy_tol_eV": null},
+ "F": {"code": "GPAW", "functional": "PBE+U", "cutoff_eV": null, "kmesh": null, "force_tol_eV_A": null, "energy_tol_eV": null}
+}

@@ -1,0 +1,2 @@
+2.1 First-principles calculations
+We used VASP with PAW potentials and a plane-wave cutoff of 500 eV throughout. Electronic band structures and densities of states were computed with the hybrid functional HSE06 on a 12x12x12 Gamma-centered grid, using geometries obtained in a previous step. Those geometry optimizations were performed with the PBE functional on a 5x5x5 Monkhorst-Pack grid, relaxing all atoms until the forces were below 0.02 eV/Å; the electronic convergence criterion was 1e-5 eV in all cases.
