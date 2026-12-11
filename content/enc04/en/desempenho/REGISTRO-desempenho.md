@@ -20,3 +20,12 @@ Carga a frio: qwen4 52 s; gemma3:12b 27 s. Trocar o `num_ctx` recarrega o modelo
 - Os 300 tokens gerados pelo qwen4 foram, em boa parte, raciocínio (*thinking*): numa extração real a resposta virá depois dele. Testar `think` baixo ou desligado.
 - Discrepância a entender: download de 36 GB, mas 24 GB carregados; `ollama show` diz 56,4B, os blogs dizem 35B-A3B.
 - Primeira tentativa a 32k falhou (HTTP 400): o texto passou de 32.768 tokens. Corrigido reduzindo o texto.
+
+## Qwen 4 da Unsloth, UD-IQ1_M (2026-12-11)
+Arquivos `UD-IQ1_M` de huggingface.co/unsloth/Qwen4-35B-A3B-GGUF, juntados com `llama-gguf-split --merge` e importados com `ollama create` (mesmos RENDERER/PARSER do `qwen4`). Camadas em IQ1_M; tabela n-gram em IQ4_NL. Dados: `bench-unsloth.jsonl`.
+
+| Contexto | Tokens | Na GPU | Leitura (tok/s) | Geração (tok/s) | Tempo total |
+|---|---|---|---|---|---|
+| 4k | 3,5k | 100% (10 GB) | 3.191 | 111 | 4 s |
+| 16k | 15,5k | 100% (10 GB) | 3.355 | 107 | 8 s |
+| 32k | 28,9k | 47% (22 GB) | 3.117 | 100 | 13 s |

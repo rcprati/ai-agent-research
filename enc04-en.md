@@ -126,7 +126,7 @@ A **mixture-of-experts** (MoE) model has many parameters, but uses only some of 
 </div>
 
 <div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-sm leading-6">
-<b>Check what you downloaded:</b> <code>ollama show qwen4</code> reported <b>56.4B</b> parameters, and the download was 36 GB, although 24 GB were loaded. We do not know where the difference comes from. Numbers from blogs and documentation do not always match the file.
+<b>Why does <code>ollama show</code> say 56.4B?</b> Besides the 35B, Qwen 4 has an <b>n-gram table of ~20B</b> numbers: a lookup table, only read, kept on the SSD. In Ollama's <code>qwen4</code> it is stored as Q5_0 (~14 GB): that is why the download is 36 GB but only 24 GB go into memory.
 </div>
 
 ---
@@ -222,14 +222,15 @@ No problem here: the data were **synthetic**. With sensitive data, this setup **
 </div>
 <div class="text-sm leading-7">
 
-**We compared two models**
+**We compared three models**
 
 | Model | Memory | On GPU |
 |---|---|---|
 | `gemma3:12b` | 8 GB | 100% |
-| `qwen4` (Q4_K_M) | 24 GB | ~40% |
+| `qwen4` (Ollama, Q4_K_M) | 24 GB | ~40% |
+| Qwen 4, Unsloth UD-IQ1_M | 10 GB | 100% |
 
-Gemma 3 fits entirely on the GPU. Qwen 4 sits 60% on the CPU.
+The same Qwen 4, quantized to ~1 bit by Unsloth, fits entirely on the GPU.
 
 </div>
 </div>
@@ -238,7 +239,11 @@ Gemma 3 fits entirely on the GPU. Qwen 4 sits 60% on the CPU.
 
 # The performance test
 
-<div class="text-sm">
+<style>
+td, th { padding-top: 0.3rem !important; padding-bottom: 0.3rem !important; }
+</style>
+
+<div class="text-xs">
 
 | Model | Context | Tokens read | Reading (tok/s) | Generation (tok/s) | Total time |
 |---|---|---|---|---|---|
@@ -248,11 +253,14 @@ Gemma 3 fits entirely on the GPU. Qwen 4 sits 60% on the CPU.
 | gemma3:12b | 4k | 3.2k | 2,589 | 51 | 7 s |
 | gemma3:12b | 16k | 14.5k | 3,429 | 47 | 12 s |
 | gemma3:12b | 32k | 26.9k | 3,412 | 44 | 12 s |
+| Qwen 4 Unsloth ~1 bit | 4k | 3.5k | 3,191 | 111 | 4 s |
+| Qwen 4 Unsloth ~1 bit | 16k | 15.5k | 3,355 | 107 | 8 s |
+| Qwen 4 Unsloth ~1 bit | 32k | 28.9k | 3,117 | 100 | 13 s |
 
 </div>
 
 <div class="mt-2 text-xs opacity-70 leading-5">
-Synthetic text; model already loaded (second run of each row). Cold load: qwen4 52 s, gemma3 27 s. Script and raw data in the downloads.
+Synthetic text; model already loaded (second run of each row). Cold load: qwen4 52 s, gemma3 27 s. At 32k, the Unsloth model drops to 47% on the GPU. Script and raw data in the downloads.
 </div>
 
 ---
@@ -261,15 +269,14 @@ Synthetic text; model already loaded (second run of each row). Cold load: qwen4 
 
 <div class="mt-2 text-base leading-8">
 
-- **Generating** is not the problem: ~42 tokens/s for both (the MoE computes little per token)
-- **Reading** is the bottleneck: Qwen 4 reads **~24 times slower**, because most of it is on the CPU
-- A **whole paper** (~15k tokens): **~2 min** just to read
-- Only the **methods section** (~3k tokens): **~30 s**
+- **Generating** is not the problem: ~42 tokens/s for qwen4 and Gemma (the MoE computes little per token)
+- **Reading** is the bottleneck: qwen4 reads **~24 times slower**, because most of it is on the CPU. A whole paper (~15k tokens) takes **~2 min**
+- The **same Qwen 4 at ~1 bit** fits on the GPU: it reads **~23×** and generates **~2.5×** faster. The same paper takes **~8 s**
 
 </div>
 
 <div class="mt-4 p-3 rounded-xl bg-blue-50 border border-blue-200 text-sm text-center leading-6">
-Model larger than the GPU = <b>slower</b>. The question is whether the quality pays off, and only <b>testing on your task</b> answers it.
+Fitting on the GPU changes everything. The question is <b>how much quality</b> aggressive quantization costs, and only <b>testing on your task</b> answers it (coming up).
 </div>
 
 ---
@@ -432,7 +439,7 @@ Values copied unedited from <code>res-qwen4.jsonl</code>; only line breaks were 
 
 ---
 
-# Results
+# Results: qwen4
 
 <div class="text-base">
 
@@ -458,7 +465,7 @@ We counted only content errors, by hand. Extra text ("PBE (GGA, Perdew-Burke-Ern
 
 ---
 
-# The errors: all silent
+# qwen4's errors: all silent
 
 <div class="text-xs">
 
@@ -478,6 +485,39 @@ We counted only content errors, by hand. Extra text ("PBE (GGA, Perdew-Burke-Ern
 - The JSON was **well formed** in every case, with no warning
 - The **cited-work** trap (excerpt C) did not catch the model in any condition
 
+</div>
+
+---
+
+# And the ~1-bit Qwen 4?
+
+<style>
+td, th { padding-top: 0.3rem !important; padding-bottom: 0.3rem !important; }
+</style>
+
+<div class="text-sm">
+
+| Request | Reasoning | qwen4 (Q4, 40% GPU) | Unsloth ~1 bit (100% GPU) |
+|---|---|---|---|
+| restricted | off | 6 | **8** (1 invented) |
+| restricted | high | 6 (1 invented) | **8** (1 invented, 2 omitted) |
+| rewritten | off | 1 | **2** |
+| rewritten | high | 0 | **1** (1 invented) |
+| | **time per excerpt** | 5–10 s | **1–4 s** |
+
+</div>
+
+<div class="mt-3 text-sm leading-6">
+
+**Errors only the ~1-bit model made**
+- **Mixed up categories:** "PAW" and "Quickstep" as the functional; "optB86b-vdW" as the code
+- In excerpt D, took **both functional and mesh** from the band-structure calculation (HSE06, 12x12x12)
+- Invented the energy criterion ("10 meV") **even with the rewritten request**
+
+</div>
+
+<div class="mt-2 p-2 rounded-xl bg-blue-50 border border-blue-200 text-xs text-center">
+Content errors out of 36 fields. The rewritten request helps both models. Aggressive quantization trades <b>a little quality</b> for <b>2 to 20 times more speed</b>.
 </div>
 
 ---
@@ -514,7 +554,7 @@ We counted only content errors, by hand. Extra text ("PBE (GGA, Perdew-Burke-Ern
 
 - **One run** per combination: a difference of one or two errors is not conclusive
 - **Synthetic excerpts**, written by us, with known traps
-- **A single model** (Qwen 4); we did not compare with a cloud model on this case
+- **A single model** (Qwen 4), in two quantizations; we did not compare with a cloud model on this case
 - The rewritten request was written **knowing the traps**: in a real paper, you do not know what they are
 
 </div>

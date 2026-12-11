@@ -126,7 +126,7 @@ Um modelo de **mistura de especialistas** (MoE) tem muitos parâmetros, mas usa 
 </div>
 
 <div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-sm leading-6">
-<b>Confira o que você baixou:</b> o <code>ollama show qwen4</code> informou <b>56,4B</b> parâmetros, e o download teve 36 GB, embora 24 GB tenham sido carregados. Não sabemos a origem da diferença. Os números de blogs e da documentação nem sempre batem com o arquivo.
+<b>Por que o <code>ollama show</code> diz 56,4B?</b> Além dos 35B, o Qwen 4 tem uma <b>tabela n-gram de ~20B</b> números: uma tabela de consulta, só lida, que fica no SSD. No <code>qwen4</code> do Ollama ela está em Q5_0 (~14 GB): por isso o download tem 36 GB, mas só 24 GB vão para a memória.
 </div>
 
 ---
@@ -222,14 +222,15 @@ Aqui não havia problema: os dados eram **sintéticos**. Com dados sensíveis, e
 </div>
 <div class="text-sm leading-7">
 
-**Comparamos dois modelos**
+**Comparamos três modelos**
 
 | Modelo | Memória | Na GPU |
 |---|---|---|
 | `gemma3:12b` | 8 GB | 100% |
-| `qwen4` (Q4_K_M) | 24 GB | ~40% |
+| `qwen4` (Ollama, Q4_K_M) | 24 GB | ~40% |
+| Qwen 4, Unsloth UD-IQ1_M | 10 GB | 100% |
 
-O Gemma 3 cabe inteiro na GPU. O Qwen 4 fica 60% na CPU.
+O mesmo Qwen 4, quantizado em ~1 bit pela Unsloth, cabe inteiro na GPU.
 
 </div>
 </div>
@@ -238,7 +239,11 @@ O Gemma 3 cabe inteiro na GPU. O Qwen 4 fica 60% na CPU.
 
 # O teste de desempenho
 
-<div class="text-sm">
+<style>
+td, th { padding-top: 0.3rem !important; padding-bottom: 0.3rem !important; }
+</style>
+
+<div class="text-xs">
 
 | Modelo | Contexto | Tokens lidos | Leitura (tok/s) | Geração (tok/s) | Tempo total |
 |---|---|---|---|---|---|
@@ -248,11 +253,14 @@ O Gemma 3 cabe inteiro na GPU. O Qwen 4 fica 60% na CPU.
 | gemma3:12b | 4k | 3,2k | 2.589 | 51 | 7 s |
 | gemma3:12b | 16k | 14,5k | 3.429 | 47 | 12 s |
 | gemma3:12b | 32k | 26,9k | 3.412 | 44 | 12 s |
+| Qwen 4 Unsloth ~1 bit | 4k | 3,5k | 3.191 | 111 | 4 s |
+| Qwen 4 Unsloth ~1 bit | 16k | 15,5k | 3.355 | 107 | 8 s |
+| Qwen 4 Unsloth ~1 bit | 32k | 28,9k | 3.117 | 100 | 13 s |
 
 </div>
 
 <div class="mt-2 text-xs opacity-70 leading-5">
-Texto sintético; modelo já carregado (segunda execução de cada linha). Carga a frio: qwen4 52 s, gemma3 27 s. Script e dados brutos nos downloads.
+Texto sintético; modelo já carregado (segunda execução de cada linha). Carga a frio: qwen4 52 s, gemma3 27 s. A 32k, a Unsloth passa a ficar 47% na GPU. Script e dados brutos nos downloads.
 </div>
 
 ---
@@ -261,15 +269,14 @@ Texto sintético; modelo já carregado (segunda execução de cada linha). Carga
 
 <div class="mt-2 text-base leading-8">
 
-- **Gerar** não é o problema: ~42 tokens/s nos dois (o MoE calcula pouco por token)
-- **Ler** é o gargalo: o Qwen 4 lê **~24 vezes mais devagar**, porque a maior parte dele está na CPU
-- Um **artigo inteiro** (~15k tokens): **~2 min** só para ler
-- Só a **seção de métodos** (~3k tokens): **~30 s**
+- **Gerar** não é o problema: ~42 tokens/s no qwen4 e no Gemma (o MoE calcula pouco por token)
+- **Ler** é o gargalo: o qwen4 lê **~24 vezes mais devagar**, porque a maior parte dele está na CPU. Um artigo inteiro (~15k tokens) leva **~2 min**
+- O **mesmo Qwen 4 em ~1 bit** cabe na GPU: lê **~23×** e gera **~2,5×** mais rápido. O mesmo artigo sai em **~8 s**
 
 </div>
 
 <div class="mt-4 p-3 rounded-xl bg-blue-50 border border-blue-200 text-sm text-center leading-6">
-Modelo maior que a GPU = <b>mais lento</b>. A pergunta é se a qualidade compensa, e isso só se responde <b>testando na sua tarefa</b>.
+Caber na GPU muda tudo. A pergunta é <b>quanta qualidade</b> a quantização agressiva custa, e isso só se responde <b>testando na sua tarefa</b> (adiante).
 </div>
 
 ---
@@ -432,7 +439,7 @@ Valores copiados de <code>res-qwen4.jsonl</code>, sem edição; só a quebra de 
 
 ---
 
-# Resultado
+# Resultado: qwen4
 
 <div class="text-base">
 
@@ -458,7 +465,7 @@ Contamos à mão só os erros de conteúdo. Texto a mais ("PBE (GGA, Perdew-Burk
 
 ---
 
-# Os erros: todos em silêncio
+# Os erros do qwen4: todos em silêncio
 
 <div class="text-xs">
 
@@ -478,6 +485,39 @@ Contamos à mão só os erros de conteúdo. Texto a mais ("PBE (GGA, Perdew-Burk
 - O JSON saiu **bem formado** em todos os casos, sem nenhum aviso
 - A armadilha do **trabalho citado** (trecho C) não pegou o modelo em nenhuma condição
 
+</div>
+
+---
+
+# E o Qwen 4 de ~1 bit?
+
+<style>
+td, th { padding-top: 0.3rem !important; padding-bottom: 0.3rem !important; }
+</style>
+
+<div class="text-sm">
+
+| Pedido | Raciocínio | qwen4 (Q4, 40% GPU) | Unsloth ~1 bit (100% GPU) |
+|---|---|---|---|
+| restrito | desligado | 6 | **8** (1 inventado) |
+| restrito | high | 6 (1 inventado) | **8** (1 inventado, 2 omitidos) |
+| reescrito | desligado | 1 | **2** |
+| reescrito | high | 0 | **1** (1 inventado) |
+| | **tempo por trecho** | 5–10 s | **1–4 s** |
+
+</div>
+
+<div class="mt-3 text-sm leading-6">
+
+**Erros que só o de ~1 bit cometeu**
+- **Trocou categorias:** "PAW" e "Quickstep" como funcional; "optB86b-vdW" como código
+- No trecho D, pegou **funcional e malha** do cálculo de bandas (HSE06, 12x12x12)
+- Inventou o critério de energia ("10 meV") **mesmo com o pedido reescrito**
+
+</div>
+
+<div class="mt-2 p-2 rounded-xl bg-blue-50 border border-blue-200 text-xs text-center">
+Erros de conteúdo em 36 campos. O pedido reescrito ajuda nos dois modelos. A quantização agressiva troca <b>um pouco de qualidade</b> por <b>2 a 20 vezes mais velocidade</b>.
 </div>
 
 ---
@@ -514,7 +554,7 @@ Contamos à mão só os erros de conteúdo. Texto a mais ("PBE (GGA, Perdew-Burk
 
 - **Uma execução** por combinação: diferença de um ou dois erros não é conclusiva
 - **Trechos sintéticos**, escritos por nós, com armadilhas conhecidas
-- **Um só modelo** (Qwen 4); não comparamos com um modelo de nuvem nesse caso
+- **Um só modelo** (Qwen 4), em duas quantizações; não comparamos com um modelo de nuvem nesse caso
 - O pedido reescrito foi escrito **conhecendo as armadilhas**: num artigo real, você não sabe quais são
 
 </div>
