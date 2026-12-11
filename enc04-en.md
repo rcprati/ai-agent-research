@@ -522,6 +522,36 @@ Content errors out of 36 fields. The rewritten request helps both models. Aggres
 
 ---
 
+# The ~1-bit Qwen 4's errors
+
+<style>
+td, th { padding-top: 0.25rem !important; padding-bottom: 0.25rem !important; }
+</style>
+
+<div class="text-xs">
+
+| Excerpt | Field | Correct | restricted, off | restricted, high | rewritten, off | rewritten, high |
+|---|---|---|---|---|---|---|
+| A | functional | PBE | — | **PAW** | — | — |
+| B | force (eV/Å) | 0.0257 | **0.0162** | **0.0164** | — | — |
+| B | energy (eV) | 1.36e-7 | **1.36** | — | — | — |
+| C | code | VASP | **optB86b-vdW** | — | — | — |
+| C | energy (eV) | null | **0.01** | **0.01** | — | **0.01** |
+| D | functional | PBE | **HSE06** | **PAW** | — | — |
+| D | mesh | 5x5x5 | **12x12x12** | **12x12x12** | — | — |
+| E | functional | PBE-D3 | **PBE** | **Quickstep** | **PBE** | — |
+| E | cutoff (eV) | 5442 | **400** | **null** | — | — |
+| E | force (eV/Å) | 0.0231 | — | **null** | **0.0116** | — |
+| | **total** | | **8** | **8** | **2** | **1** |
+
+</div>
+
+<div class="mt-2 text-xs opacity-70 leading-5">
+"—" = correct. Content errors only; excerpt F was right in every condition. 0.0116 is the correct value computed with Ry instead of Ha. Values from <code>res-unsloth.jsonl</code>.
+</div>
+
+---
+
 # Takeaways from this case
 
 <div class="grid grid-cols-2 gap-5 mt-2 text-sm leading-7">

@@ -522,6 +522,36 @@ Erros de conteúdo em 36 campos. O pedido reescrito ajuda nos dois modelos. A qu
 
 ---
 
+# Os erros do Qwen 4 de ~1 bit
+
+<style>
+td, th { padding-top: 0.25rem !important; padding-bottom: 0.25rem !important; }
+</style>
+
+<div class="text-xs">
+
+| Trecho | Campo | Certo | restrito, desligado | restrito, high | reescrito, desligado | reescrito, high |
+|---|---|---|---|---|---|---|
+| A | funcional | PBE | — | **PAW** | — | — |
+| B | força (eV/Å) | 0,0257 | **0,0162** | **0,0164** | — | — |
+| B | energia (eV) | 1,36e-7 | **1,36** | — | — | — |
+| C | código | VASP | **optB86b-vdW** | — | — | — |
+| C | energia (eV) | null | **0,01** | **0,01** | — | **0,01** |
+| D | funcional | PBE | **HSE06** | **PAW** | — | — |
+| D | malha | 5x5x5 | **12x12x12** | **12x12x12** | — | — |
+| E | funcional | PBE-D3 | **PBE** | **Quickstep** | **PBE** | — |
+| E | corte (eV) | 5442 | **400** | **null** | — | — |
+| E | força (eV/Å) | 0,0231 | — | **null** | **0,0116** | — |
+| | **total** | | **8** | **8** | **2** | **1** |
+
+</div>
+
+<div class="mt-2 text-xs opacity-70 leading-5">
+"—" = acertou. Só erros de conteúdo; o trecho F saiu certo em todas as condições. 0,0116 é o valor certo calculado com Ry no lugar de Ha. Valores de <code>res-unsloth.jsonl</code>.
+</div>
+
+---
+
 # O que levar desse caso
 
 <div class="grid grid-cols-2 gap-5 mt-2 text-sm leading-7">
